@@ -1,4 +1,4 @@
-"""Offline checks of the optional Python in both standalone skills."""
+"""Offline checks of the optional Python in the standalone skill."""
 import json
 import unittest
 from pathlib import Path
@@ -22,16 +22,15 @@ def sample(**fields):
 class ContentStudio(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        code = []
-        for lang in ("ru", "en"):
-            name = "navidu-content-studio-" + lang
-            source = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-            assert source.startswith("---\nname: " + name + "\n")
-            code.append(source.split("```python\n")[1].split("\n```")[0])
-        if code[0] != code[1]:
-            raise AssertionError("The two localizations must run identical code")
+        name = "navidu-content-studio"
+        source = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        assert source.startswith("---\nname: " + name + "\n")
+        for path in [ROOT / "skills" / name / "SKILL.md", ROOT / "README.md"]:
+            if any("\u0400" <= ch <= "\u04ff" for ch in path.read_text(encoding="utf-8")):
+                raise AssertionError(f"Expected English only in {path}")
+        code = source.split("```python\n")[1].split("\n```")[0]
         cls.scope = {}
-        exec(code[0], cls.scope)
+        exec(code, cls.scope)
 
     def score(self, rows):
         with patch("urllib.request.OpenerDirector.open", side_effect=AssertionError("offline")):
