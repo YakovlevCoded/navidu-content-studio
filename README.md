@@ -1,14 +1,16 @@
-# Navidu Trend Scout
+# Navidu Content Studio
 
-**От вирусного ролика до своего сценария** · **From viral videos to original scripts**
+**Находите вирусные идеи. Создавайте свой контент. Публикуйте в своих соцсетях** · **Find viral ideas. Create original content. Publish everywhere.**
 
-[Русский SKILL.md](skills/navidu-trend-scout-ru/SKILL.md) · [English SKILL.md](skills/navidu-trend-scout-en/SKILL.md)
+[Русский SKILL.md](skills/navidu-content-studio-ru/SKILL.md) · [English SKILL.md](skills/navidu-content-studio-en/SKILL.md)
+
+Публикация только в поддерживаемые каналы после подтверждения. Publishing is limited to supported channels after approval.
 
 ## Быстрый старт
 
 Скачайте один файл на своём языке через Raw и приложите к чату с вашим ИИ. Для агента с поддержкой навыков установите папку одной локализации по инструкции ниже. Для черновиков не нужны регистрация в Navidu, карта, ключи или платный API. Для поиска нужен доступ к открытым страницам. Без него вставьте свои данные.
 
-> Запусти Navidu Trend Scout. Моя ниша футбольное закулисье, зрители болеют за местный клуб. Проверь свежие YouTube Shorts, включая @FCBarcelona. Предложи три сценария, версии для Telegram и YouTube и план. Ничего не публикуй.
+> Запусти Navidu Content Studio. Моя ниша футбольное закулисье, зрители болеют за местный клуб. Проверь свежие YouTube Shorts, включая @FCBarcelona. Предложи три сценария, версии для Telegram и YouTube и план. Ничего не публикуй.
 
 > Без поиска. Возьми мой урок «Перед съёмкой положи шарф команды на скамейку. Сними один и тот же план до и после игры». Дай три сценария, посты для ВК и Telegram и расписание.
 
@@ -18,7 +20,7 @@
 
 Download one file using Raw and attach it to your own AI chat. For agents supporting skills, install one language folder as shown below. Drafting needs no Navidu account, card, keys or paid API. Discovery requires access to public pages. Supply your own data when browsing is unavailable.
 
-> Run Navidu Trend Scout for local football fans. Search recent behind-the-scenes football Shorts including @FCBarcelona. Give me three scripts, YouTube and Telegram versions and a draft plan. Do not publish.
+> Run Navidu Content Studio for local football fans. Search recent behind-the-scenes football Shorts including @FCBarcelona. Give me three scripts, YouTube and Telegram versions and a draft plan. Do not publish.
 
 > Skip discovery. Use my lesson “Place a team scarf on the bench. Film the same shot before and after the game.” Write three scripts, posts for LinkedIn and Telegram and a schedule.
 
@@ -26,14 +28,14 @@ Choose an idea and supply a style sample. Producing a video requires owned foota
 
 ## Установка в Codex / Codex installation
 
-Выберите `ru` или `en`. В новом чате вызовите `$navidu-trend-scout-ru` или `$navidu-trend-scout-en`. Choose one language, then start a fresh chat and invoke the corresponding skill. The command refuses to overwrite an existing folder.
+Выберите `ru` или `en`. В новом чате вызовите `$navidu-content-studio-ru` или `$navidu-content-studio-en`. Choose one language, then start a fresh chat and invoke the corresponding skill. The command refuses to overwrite an existing folder.
 
 ```sh
-git clone https://github.com/YakovlevCoded/navidu-trend-scout.git
-cd navidu-trend-scout
+git clone https://github.com/YakovlevCoded/navidu-content-studio.git
+cd navidu-content-studio
 lang=ru
-dest="${CODEX_HOME:-$HOME/.codex}/skills/navidu-trend-scout-$lang"
-mkdir -p "$(dirname "$dest")" && mkdir "$dest" && cp "skills/navidu-trend-scout-$lang/SKILL.md" "$dest/"
+dest="${CODEX_HOME:-$HOME/.codex}/skills/navidu-content-studio-$lang"
+mkdir -p "$(dirname "$dest")" && mkdir "$dest" && cp "skills/navidu-content-studio-$lang/SKILL.md" "$dest/"
 ```
 
 ## Проверка / Verification
@@ -53,12 +55,16 @@ A candidate must be 0–168 hours old inclusive, have at least 1,000,000 views a
 
 **Гипотеза для своего ролика / Original hypothesis.** «Кто первым приходит на пустой стадион?» Общий план пустой трибуны, руки волонтёра с флагом, тот же сектор перед матчем. “Who arrives first at an empty stadium?” Start with empty seats, cut to a volunteer hanging a flag, then return to the same section before kickoff. Test whether viewers stay for the reveal. This idea is original. View counts alone cannot explain performance.
 
+**Сквозной пример цветочной мастерской / Complete florist example.** [Три ракурса, раскадровка, ВК и Telegram](skills/navidu-content-studio-ru/SKILL.md#пример-от-темы-до-согласования) · [Three openings, storyboard, Telegram and LinkedIn](skills/navidu-content-studio-en/SKILL.md#worked-example-from-topic-to-approval).
+
 ## Ограничения / Limits
 
 Поиск зависит от открытой разметки, региона и инструментов чата. При недоступности метрик в YouTube, Reels, TikTok или VK Клипы используйте ручной ввод или выгрузку. Не обходите вход и ограничения. Навык не работает в фоне. Для Navidu MCP нужны авторизация и доступный тариф. Видеозаявка Studio обрабатывается вручную, стоимость и передача материалов требуют отдельного согласия.
 
 Search depends on public markup, region and chat tools. Use manual data or exports for inaccessible metrics on YouTube, Reels, TikTok or VK Clips. Stop on blocks or sign-in requirements. There is no background process. Navidu MCP needs authorization and an eligible plan. Studio video requests are handled manually and require separate price and submission approval.
 
-**Тесты / Tests.** Python 3.9+, standard library, offline. Run `python3 tests/test_trend_scout.py` to exercise the code in both Markdown files. The chat instructions also work without Python.
+**Тесты / Tests.** Python 3.9+, standard library, offline. Run `python3 tests/test_content_studio.py` to exercise the code in both Markdown files. The chat instructions also work without Python.
 
 **Источник идеи процесса / Workflow inspiration.** [YouTube Short WoHpgTRwazM](https://youtube.com/shorts/WoHpgTRwazM). Original instructions and implementation. No third-party video, audio or code included.
+
+Методические ориентиры / Workflow references from Blotato ContentSkills: [repurpose](https://github.com/blotato/contentskills/tree/main/skills/repurpose), [viral-hooks](https://github.com/blotato/contentskills/tree/main/skills/viral-hooks), [make-video](https://github.com/blotato/contentskills/tree/main/skills/make-video). The florist examples are original.

@@ -19,12 +19,12 @@ def sample(**fields):
             *(row(str(i), f"2026-12-{i:02}T12:00:00Z") for i in range(1, 6))]
 
 
-class Scout(unittest.TestCase):
+class ContentStudio(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         code = []
         for lang in ("ru", "en"):
-            name = "navidu-trend-scout-" + lang
+            name = "navidu-content-studio-" + lang
             source = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
             assert source.startswith("---\nname: " + name + "\n")
             code.append(source.split("```python\n")[1].split("\n```")[0])
