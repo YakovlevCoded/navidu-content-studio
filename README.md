@@ -4,7 +4,21 @@ Find recent videos that outperform a creator’s usual views, turn a promising i
 
 [Download SKILL.md](https://raw.githubusercontent.com/YakovlevCoded/navidu-content-studio/main/skills/navidu-content-studio/SKILL.md) and attach it to your AI chat. The skill replies in your language. Drafting requires no Navidu account, card, or paid API. For trend research, use a chat with web access or supply your own data.
 
-## Quick start
+## Try it in one message
+
+> I sell flowers in Leeds. People ask how big a seven-tulip bouquet looks. I have a phone and a workbench. Give me a 15-second Reel and a Telegram post. No publishing.
+
+**Example opening:** “How big is a seven-tulip bouquet in your hands?” Show the whole bouquet against the florist’s hands, then cut overhead so buyers can count the blooms. [See the full storyboard and editorial review](skills/navidu-content-studio/SKILL.md#worked-example-from-topic-to-approval).
+
+| Ask for | What you get |
+|---|---|
+| Find breakout videos in my niche | Evidence from the last seven days, 1M+ views, creator median, source links and a separate list of uncertain results |
+| Adapt a lesson or an article | Three original scripts, copy for the channels you choose and a proposed calendar |
+| Improve this post | A score out of ten, concrete edits and a rewrite |
+| Schedule an approved post | Channel checks and a preview through Navidu, followed by scheduling only after confirmation |
+| Review my results | A comparison using available metrics and one experiment for the next post |
+
+## More examples
 
 > Run Navidu Content Studio for local football fans. Search recent behind-the-scenes football Shorts including @FCBarcelona. Give me three scripts, YouTube and Telegram versions and a draft plan. Do not publish.
 
@@ -14,7 +28,7 @@ Choose an idea and supply a style sample. Producing a video requires owned foota
 
 ## Install in Codex
 
-Start a new chat after installation and invoke `$navidu-content-studio`. The command below preserves any existing installation.
+Run these commands, then start a new chat and invoke `$navidu-content-studio`. The commands below preserve any existing installation.
 
 ```sh
 git clone https://github.com/YakovlevCoded/navidu-content-studio.git
